@@ -1,0 +1,15 @@
+# Inherit shared values from base.yaml (handled in code)
+data:
+  source: local
+  train_path: data/raw/train.csv
+  valid_path: data/raw/valid.csv
+features:
+  target: label
+  drop: []
+training:
+  model_type: logistic_regression
+  test_size: 0.2
+  random_state: 42
+  max_iter: 200
+mlflow:
+  run_name: training_run

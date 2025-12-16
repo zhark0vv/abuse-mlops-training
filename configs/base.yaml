@@ -1,0 +1,11 @@
+project: user_action_abuse_scoring
+logging:
+  level: INFO
+  format: "%(asctime)s %(levelname)s %(name)s - %(message)s"
+paths:
+  data_dir: data
+  artifacts_dir: artifacts
+  models_dir: models
+mlflow:
+  tracking_uri: ./mlruns
+  experiment_name: default

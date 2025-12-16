@@ -1,0 +1,57 @@
+[project]
+name = "abuse-mlops"
+version = "0.1.0"
+description = "Production-like MLOps project for user action abuse scoring"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+authors = [
+    { name = "Your Name" }
+]
+
+dependencies = [
+    # Core ML
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+
+    # Experiment tracking
+    "mlflow>=2.10",
+
+    # Inference service
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+
+    # Validation & config
+    "pydantic>=2.6",
+    "python-dotenv>=1.0",
+
+    # Monitoring / analysis
+    "evidently>=0.4.18",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=24.2",
+    "ruff>=0.3",
+    "mypy>=1.8",
+    "pytest>=8.0",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
